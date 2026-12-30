@@ -1,0 +1,59 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char cipher[1000];
+    char key[26] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    char sub[26] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    int i, j;
+
+    printf("Enter the ciphertext:\n");
+    fgets(cipher, sizeof(cipher), stdin);
+
+    printf("Enter the substitution key:\n");
+    scanf("%26s", sub);
+
+    printf("Decrypted Message:\n");
+
+    for (i = 0; cipher[i] != '\0'; i++)
+    {
+        if (isupper(cipher[i]))
+        {
+            for (j = 0; j < 26; j++)
+            {
+                if (sub[j] == cipher[i])
+                {
+                    printf("%c", key[j]);
+                    break;
+                }
+            }
+
+            if (j == 26)
+                printf("%c", cipher[i]);
+        }
+        else if (islower(cipher[i]))
+        {
+            char ch = toupper(cipher[i]);
+
+            for (j = 0; j < 26; j++)
+            {
+                if (sub[j] == ch)
+                {
+                    printf("%c", tolower(key[j]));
+                    break;
+                }
+            }
+
+            if (j == 26)
+                printf("%c", cipher[i]);
+        }
+        else
+        {
+            printf("%c", cipher[i]);
+        }
+    }
+
+    return 0;
+}
