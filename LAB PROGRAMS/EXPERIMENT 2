@@ -1,0 +1,30 @@
+#include <stdio.h>
+#include <ctype.h>
+
+int main()
+{
+    char text[1000];
+    char key[] = "CIPHERABDFGJKLMNOQSTUVWXYZ";
+    int i, index;
+
+    printf("Enter the plaintext: ");
+    fgets(text, sizeof(text), stdin);
+
+    for (i = 0; text[i] != '\0'; i++)
+    {
+        if (isupper(text[i]))
+        {
+            index = text[i] - 'A';
+            text[i] = key[index];
+        }
+        else if (islower(text[i]))
+        {
+            index = text[i] - 'a';
+            text[i] = tolower(key[index]);
+        }
+    }
+
+    printf("Encrypted Message: %s", text);
+
+    return 0;
+}
